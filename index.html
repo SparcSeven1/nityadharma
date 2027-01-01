@@ -37,22 +37,25 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 32px;
     }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary), #c2410c);
       color: #fff;
-      padding: 16px 16px 14px;
+      padding: 14px 16px 14px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
     }
 
-    .header-top {
+    .header-inner {
       max-width: 640px;
       margin: 0 auto;
+    }
+
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -79,13 +82,13 @@
     }
 
     h1 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       letter-spacing: 0.2px;
     }
 
     .subtitle {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       opacity: 0.9;
     }
 
@@ -104,6 +107,146 @@
     .loc-select option {
       color: #29180d;
       background: #ffffff;
+    }
+
+    /* Dynamic Navigation Dropdown Bar */
+    .nav-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dropdown-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .nav-dropdown-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .nav-dropdown-trigger:hover,
+    .nav-dropdown-trigger:focus-visible {
+      background: rgba(255, 255, 255, 0.24);
+      outline: none;
+    }
+
+    .nav-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-trigger-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-chevron {
+      font-size: 0.75rem;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-dropdown-wrap.open .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    .nav-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(41, 24, 13, 0.18);
+      padding: 6px;
+      display: none;
+      max-height: 68vh;
+      overflow-y: auto;
+      z-index: 50;
+    }
+
+    .nav-dropdown-wrap.open .nav-menu {
+      display: block;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .nav-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: background 0.12s ease;
+    }
+
+    .nav-menu-item:hover {
+      background: var(--bg);
+    }
+
+    .nav-menu-item.active {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .nav-menu-icon {
+      font-size: 1.15rem;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-menu-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .nav-menu-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .nav-menu-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    .nav-check {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     main {
@@ -149,6 +292,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .pill {
@@ -356,6 +500,61 @@
       border-color: #bbf7d0;
     }
 
+    /* Meal Plan Cards */
+    .meal-day-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .meal-day-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .meal-day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .meal-day-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .meal-row {
+      font-size: 0.84rem;
+      padding: 3px 0;
+      color: var(--text);
+    }
+
+    .meal-row strong {
+      color: var(--text-muted);
+      font-weight: 600;
+      display: inline-block;
+      min-width: 74px;
+    }
+
+    .grocery-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+      margin: 12px 0 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grocery-group-title:first-child {
+      margin-top: 0;
+    }
+
     .jap-wrap {
       text-align: center;
       padding: 12px 6px;
@@ -553,50 +752,9 @@
       transform: translateX(20px);
     }
 
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 6px 4px env(safe-area-inset-bottom, 8px);
-      z-index: 30;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
-    }
-
-    .nav-btn {
-      flex: 1;
-      max-width: 120px;
-      background: none;
-      border: none;
-      padding: 6px 2px;
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      border-radius: 10px;
-    }
-
-    .nav-btn .ico {
-      font-size: 1.2rem;
-      line-height: 1;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-      background: var(--surface-alt);
-    }
-
     .toast {
       position: fixed;
-      bottom: 78px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       background: #29180d;
@@ -608,7 +766,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
-      z-index: 40;
+      z-index: 60;
       white-space: nowrap;
     }
 
@@ -619,21 +777,44 @@
 </head>
 <body>
   <header>
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">ॐ</div>
-        <div>
-          <h1>NityaDharma</h1>
-          <div class="subtitle">Daily Sanatan Dharma &amp; Vedic Panchang</div>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">ॐ</div>
+          <div>
+            <h1>NityaDharma</h1>
+            <div class="subtitle">Daily Sanatan Dharma &amp; Vedic Panchang</div>
+          </div>
+        </div>
+        <select id="location-select" class="loc-select" aria-label="Select Location">
+          <option value="mauritius">Mauritius · UTC+4</option>
+          <option value="delhi">India · New Delhi (IST)</option>
+          <option value="mumbai">India · Mumbai (IST)</option>
+          <option value="bengaluru">India · Bengaluru (IST)</option>
+          <option value="kolkata">India · Kolkata (IST)</option>
+        </select>
+      </div>
+
+      <!-- Dynamic Dropdown Navigation -->
+      <div class="nav-bar">
+        <div class="nav-dropdown-wrap" id="nav-dropdown-wrap">
+          <button
+            type="button"
+            class="nav-dropdown-trigger"
+            id="nav-dropdown-btn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+          >
+            <span class="nav-trigger-left">
+              <span id="nav-active-icon" aria-hidden="true">☀️</span>
+              <span class="nav-trigger-label" id="nav-active-label">Panchang</span>
+            </span>
+            <span class="nav-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="nav-menu" id="nav-menu" role="listbox" aria-label="Navigate pages"></div>
         </div>
       </div>
-      <select id="location-select" class="loc-select" aria-label="Select Location">
-        <option value="mauritius">Mauritius · UTC+4</option>
-        <option value="delhi">India · New Delhi (IST)</option>
-        <option value="mumbai">India · Mumbai (IST)</option>
-        <option value="bengaluru">India · Bengaluru (IST)</option>
-        <option value="kolkata">India · Kolkata (IST)</option>
-      </select>
     </div>
   </header>
 
@@ -814,7 +995,32 @@
       </div>
     </section>
 
-    <!-- TAB 4: 108-BEAD JAP COUNTER -->
+    <!-- TAB 4: MEAL PLAN & GROCERY LIST -->
+    <section id="tab-meals" class="tab-panel">
+      <div class="card card-highlight">
+        <div class="card-title">
+          <span>7-Day Balanced Meal Plan</span>
+          <span class="pill pill-ok">Auto-Synced</span>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+          Aligned with your weekly schedule—keeps eggs and chicken on regular days, switches to vegetarian protein on Tuesdays/Purnima/Amavasya, and grain-free Vrat meals on Ekadashi.
+        </p>
+        <div id="meal-plan-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Weekly Grocery Shopping List</span>
+          <span style="display:flex; align-items:center; gap:6px;">
+            <span class="pill" id="grocery-progress">0/0</span>
+            <button type="button" class="btn" id="grocery-reset-btn" style="padding:4px 10px; font-size:0.75rem;">Reset</button>
+          </span>
+        </div>
+        <div id="grocery-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 108-BEAD JAP COUNTER -->
     <section id="tab-jap" class="tab-panel">
       <div class="card jap-wrap">
         <select id="mantra-select" class="mantra-select" aria-label="Select Mantra">
@@ -862,7 +1068,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: POOJA, DAAN & ALERTS -->
+    <!-- TAB 6: POOJA, DAAN & ALERTS -->
     <section id="tab-pooja" class="tab-panel">
       <div class="card">
         <div class="card-title">
@@ -889,34 +1095,21 @@
     </section>
   </main>
 
-  <nav aria-label="Primary navigation">
-    <button type="button" class="nav-btn active" data-tab="panchang">
-      <span class="ico" aria-hidden="true">☀️</span>
-      <span>Panchang</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="vidhi">
-      <span class="ico" aria-hidden="true">📜</span>
-      <span>Vidhi</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="vrat">
-      <span class="ico" aria-hidden="true">🪷</span>
-      <span>Fasting &amp; Diet</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="jap">
-      <span class="ico" aria-hidden="true">📿</span>
-      <span>108 Jap</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="pooja">
-      <span class="ico" aria-hidden="true">🪔</span>
-      <span>Pooja &amp; Alerts</span>
-    </button>
-  </nav>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "nityadharma_state_v4";
+    const STORAGE_KEY = "nityadharma_state_v5";
     const CIRCUMFERENCE = 2 * Math.PI * 100;
+
+    // Add future pages right here — the dropdown menu updates automatically!
+    const NAV_ITEMS = [
+      { id: "panchang", icon: "☀️", label: "Panchang",          desc: "Daily Tithi, Muhurat & Diet mode" },
+      { id: "vidhi",    icon: "📜", label: "Vidhi & Nishedh",   desc: "Daily practices & mindfulness" },
+      { id: "vrat",     icon: "🪷", label: "Fasting & Diet",    desc: "Sattvik rules & upcoming 2027 Vrats" },
+      { id: "meals",    icon: "🥗", label: "Meals & Grocery",   desc: "7-day meal plan & shopping list" },
+      { id: "jap",      icon: "📿", label: "108 Jap Counter",   desc: "Mantra mala tracker with chime" },
+      { id: "pooja",    icon: "🪔", label: "Pooja & Alerts",    desc: "Daily pooja checklist & reminders" }
+    ];
 
     const LOCATIONS = {
       mauritius: { name: "Mauritius", tz: "Indian/Mauritius", tzLabel: "UTC+4", offset: 4,   lat: -20.2638, lon: 57.4791 },
@@ -926,9 +1119,6 @@
       kolkata:   { name: "Kolkata",   tz: "Asia/Kolkata",     tzLabel: "IST",   offset: 5.5, lat:  22.5726, lon: 88.3639 }
     };
 
-    // NityaDharma — 2027 Static Panchang & Vrat Lookup (Offline-First)
-    // Reference: Drik Panchang (New Delhi, IST / UTC+5:30).
-    // Mauritius (UTC+4) is 1 hour 30 minutes behind IST.
     const PANCHANG_2027 = {
       daily: {
         "2027-01-01": {
@@ -1020,7 +1210,62 @@
       }
     };
 
-    // Rahu Kaal 1-indexed segment (out of 8 equal daytime parts) by weekday (0=Sun .. 6=Sat)
+    const MEAL_TEMPLATES = {
+      regular: [
+        { b: "2 boiled/scrambled eggs, whole-wheat toast or oats, 1 banana", l: "Grilled chicken bowl with rice, cucumber-tomato salad, lemon", s: "Roasted chana or soaked almonds + green tea", d: "Moong dal, 2 chapatis, sautéed seasonal greens" },
+        { b: "Vegetable omelette (2 eggs, spinach, tomato) + 1 orange", l: "Skillet pita with whipped hummus, grilled chicken strips, veggies", s: "Plain curd/yogurt with papaya or berries", d: "Light chicken curry with steamed rice & stir-fried beans" },
+        { b: "2 poached/boiled eggs, peanut butter toast, papaya", l: "Chicken stir-fry with bell peppers, carrots & small rice bowl", s: "Boiled egg or hummus with carrot sticks", d: "Yellow dal tadka, 2 chapatis, roasted courgette" },
+        { b: "Oats with milk, banana & 1 boiled egg", l: "Baked/grilled chicken, mixed vegetable sabzi, 2 chapatis", s: "Soaked almonds & seasonal fruit", d: "Masoor dal, jeera rice (small), sautéed broccoli & carrots" }
+      ],
+      veg: [
+        { b: "Oats porridge with milk, chia/flax seeds, banana & cinnamon", l: "Rajma or chole with steamed rice & fresh kachumber salad", s: "Fruit bowl (orange/papaya) + roasted peanuts", d: "Paneer bhurji or tofu stir-fry with 2 chapatis & green salad" },
+        { b: "Besan or moong dal cheela with mint chutney", l: "Vegetable khichdi (rice + moong dal + veggies) & plain curd", s: "Warm milk or herbal tea + walnuts & dates", d: "Palak paneer or chickpea salad with skillet pita or chapati" }
+      ],
+      ekadashi: [
+        { b: "Fresh fruits (papaya, apple, banana), soaked almonds & walnuts, milk", l: "Sabudana khichdi with peanuts & sendha namak + plain curd", s: "Coconut water + handful of roasted makhana", d: "Kuttu or singhara flour roti/cheela with mild potato curry (no onion/garlic)" }
+      ]
+    };
+
+    const GROCERY_GROUPS = [
+      {
+        title: "Fresh Produce",
+        items: [
+          { id: "g1", text: "Bananas, oranges & papaya" },
+          { id: "g2", text: "Spinach / seasonal greens" },
+          { id: "g3", text: "Tomatoes, cucumbers & bell peppers" },
+          { id: "g4", text: "Carrots, broccoli / courgette & potatoes" },
+          { id: "g5", text: "Lemons, fresh mint & coriander" }
+        ]
+      },
+      {
+        title: "Protein & Dairy",
+        items: [
+          { id: "g6", text: "Eggs (1 dozen)" },
+          { id: "g7", text: "Chicken breast / lean cuts" },
+          { id: "g8", text: "Paneer or tofu" },
+          { id: "g9", text: "Milk & plain curd / Greek yogurt" }
+        ]
+      },
+      {
+        title: "Pantry & Grains",
+        items: [
+          { id: "g10", text: "Whole-wheat flour (atta) & oats" },
+          { id: "g11", text: "Moong dal, masoor dal, rajma / chickpeas" },
+          { id: "g12", text: "Rice & skillet pita ingredients" },
+          { id: "g13", text: "Almonds, walnuts, peanuts & roasted chana" }
+        ]
+      },
+      {
+        title: "Vrat & Ekadashi Essentials",
+        items: [
+          { id: "g14", text: "Sabudana (tapioca pearls)" },
+          { id: "g15", text: "Kuttu or singhara flour" },
+          { id: "g16", text: "Makhana (foxnuts) & coconut water" },
+          { id: "g17", text: "Rock salt (sendha namak) & ghee" }
+        ]
+      }
+    ];
+
     const RAHU_SLOT = [8, 2, 7, 5, 6, 4, 3];
 
     const DAY_INFO = [
@@ -1074,22 +1319,30 @@
       return LOCATIONS[state.location] || LOCATIONS.mauritius;
     }
 
-    function getTodayKey(tz) {
+    function getDateKeyFor(dateObj, tz) {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: tz,
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
-      }).format(new Date());
+      }).format(dateObj);
     }
 
-    function getLocalDayIndex(tz) {
+    function getTodayKey(tz) {
+      return getDateKeyFor(new Date(), tz);
+    }
+
+    function getDayIndexFor(dateObj, tz) {
       const dayName = new Intl.DateTimeFormat("en-US", {
         timeZone: tz,
         weekday: "short"
-      }).format(new Date());
+      }).format(dateObj);
       const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
       return dayMap[dayName] ?? 5;
+    }
+
+    function getLocalDayIndex(tz) {
+      return getDayIndexFor(new Date(), tz);
     }
 
     function getLocalYMD(tz) {
@@ -1104,8 +1357,7 @@
       return { year: obj.year, month: obj.month, day: obj.day };
     }
 
-    function getTodaySpecial(tz) {
-      const key = getTodayKey(tz);
+    function getSpecialByKey(key) {
       const ekadashi = PANCHANG_2027.ekadashi[key] || null;
       const purnima = PANCHANG_2027.purnima[key] || null;
       const amavasya = PANCHANG_2027.amavasya[key] || null;
@@ -1127,6 +1379,10 @@
         isEkadashi: Boolean(ekadashi),
         autoVegMode: Boolean(ekadashi || purnima || amavasya || festival)
       };
+    }
+
+    function getTodaySpecial(tz) {
+      return getSpecialByKey(getTodayKey(tz));
     }
 
     function formatMinutes(totalMin) {
@@ -1176,6 +1432,7 @@
       const defLoc = detectDefaultLocation();
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("nityadharma_state_v4")
           || localStorage.getItem("nityadharma_state_v3")
           || localStorage.getItem("nityadharma_state_v2");
         if (raw) {
@@ -1191,17 +1448,19 @@
             parsed.japMalas = 0;
             parsed.auspiciousOverride = false;
           }
-          if (typeof parsed.auspiciousOverride !== "boolean") {
-            parsed.auspiciousOverride = false;
-          }
+          if (typeof parsed.auspiciousOverride !== "boolean") parsed.auspiciousOverride = false;
+          if (!parsed.groceryChecked || typeof parsed.groceryChecked !== "object") parsed.groceryChecked = {};
+          if (!parsed.activeTab || !NAV_ITEMS.some(n => n.id === parsed.activeTab)) parsed.activeTab = "panchang";
           return parsed;
         }
       } catch (e) {}
       const tz = LOCATIONS[defLoc].tz;
       return {
         location: defLoc,
+        activeTab: "panchang",
         lastDate: getTodayKey(tz),
         checked: {},
+        groceryChecked: {},
         japCount: 0,
         japMalas: 0,
         japTotal: 0,
@@ -1228,6 +1487,70 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
+
+    // Dynamic Dropdown Navigation
+    const dropdownWrap = document.getElementById("nav-dropdown-wrap");
+    const dropdownBtn = document.getElementById("nav-dropdown-btn");
+    const navMenu = document.getElementById("nav-menu");
+
+    function setActiveTab(tabId, shouldScroll = true) {
+      const item = NAV_ITEMS.find(n => n.id === tabId) || NAV_ITEMS[0];
+      state.activeTab = item.id;
+      saveState();
+
+      document.getElementById("nav-active-icon").textContent = item.icon;
+      document.getElementById("nav-active-label").textContent = item.label;
+
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "tab-" + item.id);
+      });
+
+      renderNavMenu();
+      closeDropdown();
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderNavMenu() {
+      navMenu.innerHTML = "";
+      NAV_ITEMS.forEach(item => {
+        const isActive = item.id === state.activeTab;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-menu-item" + (isActive ? " active" : "");
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        btn.innerHTML = `
+          <span class="nav-menu-icon" aria-hidden="true">${item.icon}</span>
+          <span class="nav-menu-text">
+            <span class="nav-menu-title">${item.label}</span>
+            <span class="nav-menu-desc">${item.desc}</span>
+          </span>
+          ${isActive ? '<span class="nav-check" aria-hidden="true">✓</span>' : ''}
+        `;
+        btn.addEventListener("click", () => setActiveTab(item.id));
+        navMenu.appendChild(btn);
+      });
+    }
+
+    function closeDropdown() {
+      dropdownWrap.classList.remove("open");
+      dropdownBtn.setAttribute("aria-expanded", "false");
+    }
+
+    dropdownBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      const willOpen = !dropdownWrap.classList.contains("open");
+      dropdownWrap.classList.toggle("open", willOpen);
+      dropdownBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", e => {
+      if (!dropdownWrap.contains(e.target)) closeDropdown();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDropdown();
+    });
 
     function renderPanchangDetails() {
       const loc = getLoc();
@@ -1317,6 +1640,105 @@
         container.appendChild(row);
       });
     }
+
+    function renderMealPlan() {
+      const loc = getLoc();
+      const container = document.getElementById("meal-plan-list");
+      container.innerHTML = "";
+      const now = new Date();
+      let regIdx = 0;
+      let vegIdx = 0;
+
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(now.getTime() + i * 86400000);
+        const key = getDateKeyFor(dt, loc.tz);
+        const dayIdx = getDayIndexFor(dt, loc.tz);
+        const isTuesday = dayIdx === 2;
+        const sp = getSpecialByKey(key);
+        const labelDate = new Intl.DateTimeFormat("en-GB", {
+          timeZone: loc.tz,
+          weekday: "short",
+          day: "numeric",
+          month: "short"
+        }).format(dt);
+
+        let badge = "Regular";
+        let badgeClass = "pill";
+        let plan;
+
+        if (sp.isEkadashi) {
+          badge = "Ekadashi · Vrat";
+          badgeClass = "pill pill-ok";
+          plan = MEAL_TEMPLATES.ekadashi[0];
+        } else if (isTuesday || sp.autoVegMode) {
+          badge = sp.labels[0] ? `${sp.labels[0]} · Veg` : "Mangalwar · Veg";
+          badgeClass = "pill pill-ok";
+          plan = MEAL_TEMPLATES.veg[vegIdx % MEAL_TEMPLATES.veg.length];
+          vegIdx++;
+        } else {
+          plan = MEAL_TEMPLATES.regular[regIdx % MEAL_TEMPLATES.regular.length];
+          regIdx++;
+        }
+
+        const card = document.createElement("div");
+        card.className = "meal-day-card";
+        card.innerHTML = `
+          <div class="meal-day-head">
+            <span class="meal-day-title">${labelDate}${i === 0 ? " (Today)" : ""}</span>
+            <span class="${badgeClass}">${badge}</span>
+          </div>
+          <div class="meal-row"><strong>Breakfast:</strong> ${plan.b}</div>
+          <div class="meal-row"><strong>Lunch:</strong> ${plan.l}</div>
+          <div class="meal-row"><strong>Snack:</strong> ${plan.s}</div>
+          <div class="meal-row"><strong>Dinner:</strong> ${plan.d}</div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function renderGroceryList() {
+      const container = document.getElementById("grocery-list");
+      container.innerHTML = "";
+      let total = 0;
+      let done = 0;
+
+      GROCERY_GROUPS.forEach(group => {
+        const heading = document.createElement("div");
+        heading.className = "grocery-group-title";
+        heading.textContent = group.title;
+        container.appendChild(heading);
+
+        group.items.forEach(item => {
+          total++;
+          const isChecked = !!state.groceryChecked[item.id];
+          if (isChecked) done++;
+          const label = document.createElement("label");
+          label.className = "checklist-item" + (isChecked ? " done" : "");
+          label.innerHTML = `
+            <input type="checkbox" ${isChecked ? "checked" : ""} />
+            <div>
+              <div class="item-text">${item.text}</div>
+            </div>
+          `;
+          const cb = label.querySelector("input");
+          cb.addEventListener("change", () => {
+            state.groceryChecked[item.id] = cb.checked;
+            saveState();
+            renderGroceryList();
+          });
+          container.appendChild(label);
+        });
+      });
+
+      document.getElementById("grocery-progress").textContent = `${done}/${total}`;
+    }
+
+    document.getElementById("grocery-reset-btn").addEventListener("click", () => {
+      state.groceryChecked = {};
+      saveState();
+      renderGroceryList();
+      showToast("Grocery list reset for the new week");
+    });
 
     function renderSunWindows() {
       const loc = getLoc();
@@ -1452,6 +1874,7 @@
       renderSunWindows();
       renderDietGuidance();
       renderUpcomingEvents();
+      renderMealPlan();
       const loc = getLoc();
       showToast(`Switched to ${loc.name} (${loc.tzLabel})`);
     });
@@ -1508,17 +1931,6 @@
         new Notification(title, { body });
       }
     }
-
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".tab-panel").forEach(p => {
-          p.classList.toggle("active", p.id === "tab-" + target);
-        });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    });
 
     function renderChecklist(key, containerId, progressId) {
       const items = CHECKLISTS[key];
@@ -1685,12 +2097,15 @@
 
     // Init
     document.getElementById("location-select").value = state.location;
+    setActiveTab(state.activeTab, false);
     renderChecklist("vidhi", "vidhi-list", "vidhi-progress");
     renderChecklist("vrat", "vrat-list", "vrat-progress");
     renderChecklist("pooja", "pooja-list", "pooja-progress");
     renderPanchangDetails();
     renderDietGuidance();
     renderUpcomingEvents();
+    renderMealPlan();
+    renderGroceryList();
     renderJap();
     renderAlerts();
     updateNotifStatus();
