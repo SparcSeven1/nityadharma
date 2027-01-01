@@ -43,7 +43,7 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary), #c2410c);
       color: #fff;
-      padding: 18px 16px 14px;
+      padding: 16px 16px 14px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -56,7 +56,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -88,14 +89,21 @@
       opacity: 0.9;
     }
 
-    .tz-badge {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 4px 10px;
+    .loc-select {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .loc-select option {
+      color: #29180d;
+      background: #ffffff;
     }
 
     main {
@@ -163,6 +171,22 @@
       color: var(--no);
     }
 
+    .special-banner {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .special-banner.show {
+      display: block;
+    }
+
     .date-row {
       display: flex;
       align-items: center;
@@ -203,7 +227,7 @@
     }
 
     .panchang-value {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       margin-top: 2px;
       color: var(--text);
@@ -216,6 +240,7 @@
       padding: 9px 0;
       border-bottom: 1px dashed var(--border);
       font-size: 0.9rem;
+      gap: 10px;
     }
 
     .timing-row:last-child {
@@ -230,6 +255,7 @@
 
     .timing-val {
       font-weight: 700;
+      text-align: right;
     }
 
     .note {
@@ -306,7 +332,6 @@
       margin-top: 2px;
     }
 
-    /* Rule list */
     .rule-list {
       list-style: none;
       display: grid;
@@ -331,7 +356,6 @@
       border-color: #bbf7d0;
     }
 
-    /* Jap Counter */
     .jap-wrap {
       text-align: center;
       padding: 12px 6px;
@@ -457,7 +481,6 @@
       background: #fff5f5;
     }
 
-    /* Alert rows */
     .alert-row {
       display: flex;
       align-items: center;
@@ -530,7 +553,6 @@
       transform: translateX(20px);
     }
 
-    /* Bottom Navigation */
     nav {
       position: fixed;
       bottom: 0;
@@ -605,7 +627,13 @@
           <div class="subtitle">Daily Sanatan Dharma &amp; Vedic Panchang</div>
         </div>
       </div>
-      <div class="tz-badge">Mauritius · UTC+4</div>
+      <select id="location-select" class="loc-select" aria-label="Select Location">
+        <option value="mauritius">Mauritius · UTC+4</option>
+        <option value="delhi">India · New Delhi (IST)</option>
+        <option value="mumbai">India · Mumbai (IST)</option>
+        <option value="bengaluru">India · Bengaluru (IST)</option>
+        <option value="kolkata">India · Kolkata (IST)</option>
+      </select>
     </div>
   </header>
 
@@ -613,34 +641,35 @@
     <!-- TAB 1: PANCHANG -->
     <section id="tab-panchang" class="tab-panel active">
       <div class="card card-highlight">
+        <div id="special-banner" class="special-banner"></div>
         <div class="date-row">
           <div>
-            <div class="date-text" id="today-date">Friday, 1 January 2027</div>
-            <div class="date-sub" id="today-mu-time">Local time (UTC+4)</div>
+            <div class="date-text" id="today-date">Loading...</div>
+            <div class="date-sub" id="today-local-time">Local time</div>
           </div>
-          <span class="pill" id="day-focus-pill">Shukrawar</span>
+          <span class="pill" id="day-focus-pill">Day</span>
         </div>
 
         <div class="grid-2">
           <div class="panchang-tile">
             <div class="panchang-label">Paksha &amp; Masa</div>
-            <div class="panchang-value">Pausha · Krishna</div>
+            <div class="panchang-value" id="panchang-masa">—</div>
           </div>
           <div class="panchang-tile">
-            <div class="panchang-label">Tithi (Reference)</div>
-            <div class="panchang-value">Navami (sample)</div>
+            <div class="panchang-label">Tithi</div>
+            <div class="panchang-value" id="panchang-tithi">—</div>
           </div>
           <div class="panchang-tile">
             <div class="panchang-label">Nakshatra</div>
-            <div class="panchang-value">Chitra (sample)</div>
+            <div class="panchang-value" id="panchang-nakshatra">—</div>
           </div>
           <div class="panchang-tile">
             <div class="panchang-label">Day Deity</div>
             <div class="panchang-value" id="day-deity">Maa Lakshmi / Devi</div>
           </div>
         </div>
-        <div class="note">
-          <strong>Heads up:</strong> This static prototype displays sample Panchang fields locally. Connect a live Panchang JSON feed or API when you are ready for automated daily Tithi/Nakshatra updates.
+        <div class="note" id="panchang-source-note">
+          Offline 2027 Ekadashi, Purnima, Amavasya &amp; Festival lookup included (reference: Drik Panchang, IST; Mauritius is 1 hr 30 min behind IST). Sunrise, Sunset, Abhijit Muhurat, Rahu Kaal &amp; Sandhya Deepam are calculated locally for your selected city.
         </div>
       </div>
 
@@ -657,7 +686,7 @@
           </p>
         </div>
         <div class="diet-toggle-row" style="margin-top: 6px; padding-bottom: 0;">
-          <span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">Auspicious Day / Vrat Mode</span>
+          <span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;" id="toggle-label-home">Auspicious Day / Vrat Mode</span>
           <label class="switch" aria-label="Toggle Auspicious Day Vegetarian Mode">
             <input type="checkbox" id="auspicious-toggle-home" />
             <span class="slider"></span>
@@ -668,27 +697,27 @@
       <div class="card">
         <div class="card-title">
           <span>Auspicious &amp; Caution Windows</span>
-          <span class="pill">UTC+4</span>
+          <span class="pill" id="windows-tz-pill">UTC+4</span>
         </div>
         <div class="timing-row">
-          <span class="timing-name">Sunrise (approx.)</span>
-          <span class="timing-val">05:38 AM</span>
+          <span class="timing-name">Sunrise (<span id="sun-city-sr">Mauritius</span>)</span>
+          <span class="timing-val" id="sunrise-val">--:-- AM</span>
         </div>
         <div class="timing-row">
-          <span class="timing-name">Sunset (approx.)</span>
-          <span class="timing-val">06:51 PM</span>
+          <span class="timing-name">Sunset (<span id="sun-city-ss">Mauritius</span>)</span>
+          <span class="timing-val" id="sunset-val">--:-- PM</span>
         </div>
         <div class="timing-row">
           <span class="timing-name">Abhijit Muhurat</span>
-          <span class="timing-val" style="color: var(--ok);">11:48 AM – 12:41 PM</span>
+          <span class="timing-val" style="color: var(--ok);" id="abhijit-val">--:-- – --:--</span>
         </div>
         <div class="timing-row">
-          <span class="timing-name">Rahu Kaal (<span id="rahu-day-name">Friday</span>)</span>
-          <span class="timing-val" style="color: var(--no);" id="rahu-window">10:35 AM – 12:14 PM</span>
+          <span class="timing-name">Rahu Kaal (<span id="rahu-day-name">Day</span>)</span>
+          <span class="timing-val" style="color: var(--no);" id="rahu-window">--:-- – --:--</span>
         </div>
         <div class="timing-row">
           <span class="timing-name">Sandhya Deepam</span>
-          <span class="timing-val">06:40 PM – 07:15 PM</span>
+          <span class="timing-val" id="sandhya-val">--:-- – --:--</span>
         </div>
       </div>
 
@@ -735,7 +764,7 @@
         <div class="diet-toggle-row">
           <div>
             <div style="font-size: 0.9rem; font-weight: 700;">Auspicious Day / Vrat Mode</div>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">Automatically turns ON every Tuesday (Mangalwar). Toggle ON for Ekadashi, Purnima, Pradosh, Amavasya &amp; festivals.</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Automatically turns ON every Tuesday (Mangalwar) and on all 2027 Ekadashi, Purnima, Amavasya &amp; festival dates.</div>
           </div>
           <label class="switch" aria-label="Toggle Auspicious Day Mode">
             <input type="checkbox" id="auspicious-toggle-vrat" />
@@ -745,6 +774,14 @@
 
         <ul class="rule-list allow" id="diet-allow-list" style="margin-top: 8px; margin-bottom: 10px;"></ul>
         <ul class="rule-list avoid" id="diet-avoid-list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Upcoming 2027 Vrats &amp; Festivals</span>
+          <span class="pill">Auto</span>
+        </div>
+        <div id="upcoming-events-list"></div>
       </div>
 
       <div class="card">
@@ -838,7 +875,7 @@
       <div class="card">
         <div class="card-title">
           <span>Daily Reminder Alerts</span>
-          <span class="pill">Browser</span>
+          <span class="pill" id="alerts-tz-pill">Local</span>
         </div>
         <div id="alerts-list"></div>
         <div class="btn-row" style="margin-top: 14px; justify-content: flex-start;">
@@ -878,17 +915,122 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "nityadharma_state_v2";
+    const STORAGE_KEY = "nityadharma_state_v4";
     const CIRCUMFERENCE = 2 * Math.PI * 100;
 
+    const LOCATIONS = {
+      mauritius: { name: "Mauritius", tz: "Indian/Mauritius", tzLabel: "UTC+4", offset: 4,   lat: -20.2638, lon: 57.4791 },
+      delhi:     { name: "New Delhi", tz: "Asia/Kolkata",     tzLabel: "IST",   offset: 5.5, lat:  28.6139, lon: 77.2090 },
+      mumbai:    { name: "Mumbai",    tz: "Asia/Kolkata",     tzLabel: "IST",   offset: 5.5, lat:  19.0760, lon: 72.8777 },
+      bengaluru: { name: "Bengaluru", tz: "Asia/Kolkata",     tzLabel: "IST",   offset: 5.5, lat:  12.9716, lon: 77.5946 },
+      kolkata:   { name: "Kolkata",   tz: "Asia/Kolkata",     tzLabel: "IST",   offset: 5.5, lat:  22.5726, lon: 88.3639 }
+    };
+
+    // NityaDharma — 2027 Static Panchang & Vrat Lookup (Offline-First)
+    // Reference: Drik Panchang (New Delhi, IST / UTC+5:30).
+    // Mauritius (UTC+4) is 1 hour 30 minutes behind IST.
+    const PANCHANG_2027 = {
+      daily: {
+        "2027-01-01": {
+          masa: "Pausha",
+          paksha: "Krishna",
+          tithi: "Navami (till 13:09 IST) → Dashami",
+          nakshatra: "Chitra (till 17:29 IST) → Swati"
+        }
+      },
+      ekadashi: {
+        "2027-01-03": { name: "Saphala Ekadashi", masa: "Pausha", paksha: "Krishna" },
+        "2027-01-18": { name: "Pausha Putrada Ekadashi", masa: "Pausha", paksha: "Shukla", vaishnava: "2027-01-19" },
+        "2027-02-02": { name: "Shattila Ekadashi", masa: "Magha", paksha: "Krishna" },
+        "2027-02-17": { name: "Jaya Ekadashi", masa: "Magha", paksha: "Shukla" },
+        "2027-03-04": { name: "Vijaya Ekadashi", masa: "Phalguna", paksha: "Krishna" },
+        "2027-03-18": { name: "Amalaki Ekadashi", masa: "Phalguna", paksha: "Shukla" },
+        "2027-04-02": { name: "Papamochani Ekadashi", masa: "Chaitra", paksha: "Krishna" },
+        "2027-04-17": { name: "Kamada Ekadashi", masa: "Chaitra", paksha: "Shukla" },
+        "2027-05-02": { name: "Varuthini Ekadashi", masa: "Vaishakha", paksha: "Krishna" },
+        "2027-05-16": { name: "Mohini Ekadashi", masa: "Vaishakha", paksha: "Shukla" },
+        "2027-06-01": { name: "Apara Ekadashi", masa: "Jyeshtha", paksha: "Krishna" },
+        "2027-06-14": { name: "Nirjala Ekadashi", masa: "Jyeshtha", paksha: "Shukla", vaishnava: "2027-06-15" },
+        "2027-06-30": { name: "Yogini Ekadashi", masa: "Ashadha", paksha: "Krishna" },
+        "2027-07-14": { name: "Devshayani Ekadashi", masa: "Ashadha", paksha: "Shukla" },
+        "2027-07-29": { name: "Kamika Ekadashi", masa: "Shravana", paksha: "Krishna", vaishnava: "2027-07-30" },
+        "2027-08-12": { name: "Shravana Putrada Ekadashi", masa: "Shravana", paksha: "Shukla" },
+        "2027-08-28": { name: "Aja Ekadashi", masa: "Bhadrapada", paksha: "Krishna" },
+        "2027-09-11": { name: "Parivartini Ekadashi", masa: "Bhadrapada", paksha: "Shukla" },
+        "2027-09-26": { name: "Indira Ekadashi", masa: "Ashwina", paksha: "Krishna" },
+        "2027-10-11": { name: "Papankusha Ekadashi", masa: "Ashwina", paksha: "Shukla" },
+        "2027-10-25": { name: "Rama Ekadashi", masa: "Kartika", paksha: "Krishna", vaishnava: "2027-10-26" },
+        "2027-11-10": { name: "Devutthana (Prabodhini) Ekadashi", masa: "Kartika", paksha: "Shukla" },
+        "2027-11-24": { name: "Utpanna Ekadashi", masa: "Margashirsha", paksha: "Krishna" },
+        "2027-12-09": { name: "Mokshada Ekadashi", masa: "Margashirsha", paksha: "Shukla" },
+        "2027-12-23": { name: "Saphala Ekadashi", masa: "Pausha", paksha: "Krishna" }
+      },
+      purnima: {
+        "2027-01-22": "Pausha Purnima",
+        "2027-02-20": "Magha Purnima",
+        "2027-03-22": "Phalguna Purnima",
+        "2027-04-20": "Chaitra Purnima",
+        "2027-05-20": "Vaishakha Purnima",
+        "2027-06-18": "Jyeshtha Purnima",
+        "2027-07-18": "Ashadha Purnima (Guru Purnima)",
+        "2027-08-16": "Shravana Purnima Vrat",
+        "2027-09-15": "Bhadrapada Purnima",
+        "2027-10-15": "Ashwina Purnima",
+        "2027-11-13": "Kartika Purnima Vrat",
+        "2027-12-13": "Margashirsha Purnima"
+      },
+      amavasya: {
+        "2027-01-07": "Pausha Amavasya",
+        "2027-02-06": "Magha (Mauni) Amavasya",
+        "2027-03-08": "Phalguna (Somavati) Amavasya",
+        "2027-04-06": "Chaitra Amavasya",
+        "2027-05-06": "Vaishakha Amavasya",
+        "2027-06-04": "Jyeshtha Amavasya",
+        "2027-07-04": "Ashadha Amavasya",
+        "2027-08-02": "Shravana (Somavati) Amavasya",
+        "2027-08-31": "Bhadrapada Amavasya",
+        "2027-09-29": "Ashwina (Sarva Pitru) Amavasya",
+        "2027-10-29": "Kartika Amavasya (Diwali)",
+        "2027-11-28": "Margashirsha Amavasya",
+        "2027-12-27": "Pausha (Somavati) Amavasya"
+      },
+      festivals: {
+        "2027-01-15": "Makar Sankranti / Pongal",
+        "2027-02-11": "Vasant Panchami",
+        "2027-03-06": "Maha Shivaratri",
+        "2027-03-21": "Holika Dahan",
+        "2027-03-22": "Holi",
+        "2027-04-15": "Ram Navami",
+        "2027-04-20": "Hanuman Janmotsava",
+        "2027-05-20": "Buddha Purnima",
+        "2027-07-18": "Guru Purnima",
+        "2027-08-17": "Raksha Bandhan",
+        "2027-08-25": "Krishna Janmashtami",
+        "2027-09-04": "Ganesh Chaturthi",
+        "2027-09-30": "Sharad Navratri Begins",
+        "2027-10-07": "Durga Ashtami",
+        "2027-10-08": "Maha Navami",
+        "2027-10-09": "Dussehra (Vijayadashami)",
+        "2027-10-14": "Sharad Purnima",
+        "2027-10-18": "Karwa Chauth",
+        "2027-10-28": "Narak Chaturdashi",
+        "2027-10-29": "Diwali (Lakshmi Puja)",
+        "2027-10-30": "Govardhan Puja",
+        "2027-11-14": "Kartika Purnima / Guru Nanak Jayanti"
+      }
+    };
+
+    // Rahu Kaal 1-indexed segment (out of 8 equal daytime parts) by weekday (0=Sun .. 6=Sat)
+    const RAHU_SLOT = [8, 2, 7, 5, 6, 4, 3];
+
     const DAY_INFO = [
-      { day: "Raviwar", eng: "Sunday", deity: "Surya Dev", rahu: "05:12 PM – 06:51 PM", sankalp: "Offer water (Arghya) to the morning sun and express gratitude for health and clarity." },
-      { day: "Somwar", eng: "Monday", deity: "Lord Shiva", rahu: "07:17 AM – 08:56 AM", sankalp: "Practice calm breathing, forgive a lingering annoyance, and chant Om Namah Shivaya." },
-      { day: "Mangalwar", eng: "Tuesday", deity: "Lord Hanuman", rahu: "03:33 PM – 05:12 PM", sankalp: "Act with courage and discipline; recite Hanuman Chalisa and observe a strictly vegetarian fast." },
-      { day: "Budhwar", eng: "Wednesday", deity: "Lord Ganesha / Budh", rahu: "12:14 PM – 01:53 PM", sankalp: "Begin the day thoughtfully, speak truthfully, and clear one pending task." },
-      { day: "Guruwar", eng: "Thursday", deity: "Lord Vishnu / Brihaspati", rahu: "01:53 PM – 03:33 PM", sankalp: "Honor teachers and elders, read a verse of wisdom, and practice patience." },
-      { day: "Shukrawar", eng: "Friday", deity: "Maa Lakshmi / Devi", rahu: "10:35 AM – 12:14 PM", sankalp: "Keep your home bright and orderly, light a diya at dusk, and share kindness." },
-      { day: "Shaniwar", eng: "Saturday", deity: "Shani Dev / Hanuman", rahu: "08:56 AM – 10:35 AM", sankalp: "Serve someone in need, practice humility, and keep commitments faithfully." }
+      { day: "Raviwar", eng: "Sunday", deity: "Surya Dev", sankalp: "Offer water (Arghya) to the morning sun and express gratitude for health and clarity." },
+      { day: "Somwar", eng: "Monday", deity: "Lord Shiva", sankalp: "Practice calm breathing, forgive a lingering annoyance, and chant Om Namah Shivaya." },
+      { day: "Mangalwar", eng: "Tuesday", deity: "Lord Hanuman", sankalp: "Act with courage and discipline; recite Hanuman Chalisa and observe a strictly vegetarian fast." },
+      { day: "Budhwar", eng: "Wednesday", deity: "Lord Ganesha / Budh", sankalp: "Begin the day thoughtfully, speak truthfully, and clear one pending task." },
+      { day: "Guruwar", eng: "Thursday", deity: "Lord Vishnu / Brihaspati", sankalp: "Honor teachers and elders, read a verse of wisdom, and practice patience." },
+      { day: "Shukrawar", eng: "Friday", deity: "Maa Lakshmi / Devi", sankalp: "Keep your home bright and orderly, light a diya at dusk, and share kindness." },
+      { day: "Shaniwar", eng: "Saturday", deity: "Shani Dev / Hanuman", sankalp: "Serve someone in need, practice humility, and keep commitments faithfully." }
     ];
 
     const CHECKLISTS = {
@@ -920,31 +1062,130 @@
       { id: "a5", label: "Evening Meal & Gratitude", time: "20:00", enabled: false }
     ];
 
-    function getTodayKey() {
+    function detectDefaultLocation() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") return "delhi";
+      } catch (e) {}
+      return "mauritius";
+    }
+
+    function getLoc() {
+      return LOCATIONS[state.location] || LOCATIONS.mauritius;
+    }
+
+    function getTodayKey(tz) {
       return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Indian/Mauritius",
+        timeZone: tz,
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
       }).format(new Date());
     }
 
-    function getMauritiusDayIndex() {
+    function getLocalDayIndex(tz) {
       const dayName = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Indian/Mauritius",
+        timeZone: tz,
         weekday: "short"
       }).format(new Date());
       const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
       return dayMap[dayName] ?? 5;
     }
 
+    function getLocalYMD(tz) {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: tz,
+        year: "numeric",
+        month: "numeric",
+        day: "numeric"
+      }).formatToParts(new Date());
+      const obj = {};
+      parts.forEach(p => { if (p.type !== "literal") obj[p.type] = parseInt(p.value, 10); });
+      return { year: obj.year, month: obj.month, day: obj.day };
+    }
+
+    function getTodaySpecial(tz) {
+      const key = getTodayKey(tz);
+      const ekadashi = PANCHANG_2027.ekadashi[key] || null;
+      const purnima = PANCHANG_2027.purnima[key] || null;
+      const amavasya = PANCHANG_2027.amavasya[key] || null;
+      const festival = PANCHANG_2027.festivals[key] || null;
+      const daily = PANCHANG_2027.daily[key] || null;
+      const labels = [];
+      if (festival) labels.push(festival);
+      if (ekadashi) labels.push(ekadashi.name);
+      if (purnima && (!festival || !festival.toLowerCase().includes("purnima"))) labels.push(purnima);
+      if (amavasya && (!festival || !festival.toLowerCase().includes("amavasya"))) labels.push(amavasya);
+      return {
+        date: key,
+        daily,
+        ekadashi,
+        purnima,
+        amavasya,
+        festival,
+        labels,
+        isEkadashi: Boolean(ekadashi),
+        autoVegMode: Boolean(ekadashi || purnima || amavasya || festival)
+      };
+    }
+
+    function formatMinutes(totalMin) {
+      const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      const h = Math.floor(m / 60);
+      const mi = m % 60;
+      const ampm = h < 12 ? "AM" : "PM";
+      const h12 = h % 12 || 12;
+      return `${String(h12).padStart(2, "0")}:${String(mi).padStart(2, "0")} ${ampm}`;
+    }
+
+    function calcSunTimes(year, month, day, lat, lon, offsetHours) {
+      const d = new Date(Date.UTC(year, month - 1, day));
+      const start = new Date(Date.UTC(year, 0, 1));
+      const n = Math.floor((d - start) / 86400000) + 1;
+      const gamma = (2 * Math.PI / 365) * (n - 1);
+      const eqtime = 229.18 * (
+        0.000075 +
+        0.001868 * Math.cos(gamma) -
+        0.032077 * Math.sin(gamma) -
+        0.014615 * Math.cos(2 * gamma) -
+        0.040849 * Math.sin(2 * gamma)
+      );
+      const decl = (
+        0.006918 -
+        0.399912 * Math.cos(gamma) +
+        0.070257 * Math.sin(gamma) -
+        0.006758 * Math.cos(2 * gamma) +
+        0.000907 * Math.sin(2 * gamma) -
+        0.002697 * Math.cos(3 * gamma) +
+        0.00148 * Math.sin(3 * gamma)
+      );
+      const latRad = lat * Math.PI / 180;
+      const zenith = 90.833 * Math.PI / 180;
+      let cosHA = (Math.cos(zenith) / (Math.cos(latRad) * Math.cos(decl))) - Math.tan(latRad) * Math.tan(decl);
+      cosHA = Math.max(-1, Math.min(1, cosHA));
+      const ha = Math.acos(cosHA) * 180 / Math.PI;
+      const srUTC = 720 - 4 * (lon + ha) - eqtime;
+      const ssUTC = 720 - 4 * (lon - ha) - eqtime;
+      return {
+        sunrise: srUTC + offsetHours * 60,
+        sunset: ssUTC + offsetHours * 60
+      };
+    }
+
     function loadState() {
+      const defLoc = detectDefaultLocation();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("nityadharma_state_v3")
+          || localStorage.getItem("nityadharma_state_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed.lastDate !== getTodayKey()) {
-            parsed.lastDate = getTodayKey();
+          if (!parsed.location || !LOCATIONS[parsed.location]) {
+            parsed.location = defLoc;
+          }
+          const tz = LOCATIONS[parsed.location].tz;
+          if (parsed.lastDate !== getTodayKey(tz)) {
+            parsed.lastDate = getTodayKey(tz);
             parsed.checked = {};
             parsed.japCount = 0;
             parsed.japMalas = 0;
@@ -956,8 +1197,10 @@
           return parsed;
         }
       } catch (e) {}
+      const tz = LOCATIONS[defLoc].tz;
       return {
-        lastDate: getTodayKey(),
+        location: defLoc,
+        lastDate: getTodayKey(tz),
         checked: {},
         japCount: 0,
         japMalas: 0,
@@ -986,17 +1229,140 @@
       window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
+    function renderPanchangDetails() {
+      const loc = getLoc();
+      const special = getTodaySpecial(loc.tz);
+      const banner = document.getElementById("special-banner");
+
+      if (special.labels.length > 0) {
+        banner.textContent = "🪔 Today: " + special.labels.join(" · ");
+        banner.classList.add("show");
+      } else {
+        banner.textContent = "";
+        banner.classList.remove("show");
+      }
+
+      const masaEl = document.getElementById("panchang-masa");
+      const tithiEl = document.getElementById("panchang-tithi");
+      const nakEl = document.getElementById("panchang-nakshatra");
+
+      if (special.daily) {
+        masaEl.textContent = `${special.daily.masa} · ${special.daily.paksha}`;
+        tithiEl.textContent = special.daily.tithi;
+        nakEl.textContent = special.daily.nakshatra;
+      } else if (special.ekadashi) {
+        masaEl.textContent = `${special.ekadashi.masa} · ${special.ekadashi.paksha}`;
+        tithiEl.textContent = special.ekadashi.name;
+        nakEl.textContent = "See Drik Panchang";
+      } else if (special.purnima) {
+        masaEl.textContent = special.purnima.split(" ")[0] + " · Shukla";
+        tithiEl.textContent = "Purnima";
+        nakEl.textContent = "See Drik Panchang";
+      } else if (special.amavasya) {
+        masaEl.textContent = special.amavasya.split(" ")[0] + " · Krishna";
+        tithiEl.textContent = "Amavasya";
+        nakEl.textContent = "See Drik Panchang";
+      } else {
+        masaEl.textContent = "Regular Day";
+        tithiEl.textContent = special.festival ? special.festival : "Standard Tithi";
+        nakEl.textContent = "See Drik Panchang";
+      }
+    }
+
+    function renderUpcomingEvents() {
+      const loc = getLoc();
+      const todayKey = getTodayKey(loc.tz);
+      const all = [];
+
+      Object.entries(PANCHANG_2027.ekadashi).forEach(([date, info]) => {
+        all.push({ date, label: info.name, tag: "Ekadashi" });
+      });
+      Object.entries(PANCHANG_2027.purnima).forEach(([date, name]) => {
+        all.push({ date, label: name, tag: "Purnima" });
+      });
+      Object.entries(PANCHANG_2027.amavasya).forEach(([date, name]) => {
+        all.push({ date, label: name, tag: "Amavasya" });
+      });
+      Object.entries(PANCHANG_2027.festivals).forEach(([date, name]) => {
+        all.push({ date, label: name, tag: "Festival" });
+      });
+
+      const upcoming = all
+        .filter(e => e.date >= todayKey)
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(0, 6);
+
+      const container = document.getElementById("upcoming-events-list");
+      container.innerHTML = "";
+
+      if (upcoming.length === 0) {
+        container.innerHTML = `<div class="note">No upcoming 2027 events remaining in the offline table.</div>`;
+        return;
+      }
+
+      upcoming.forEach(ev => {
+        const dt = new Date(ev.date + "T12:00:00Z");
+        const nice = new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC"
+        }).format(dt);
+        const row = document.createElement("div");
+        row.className = "timing-row";
+        row.innerHTML = `
+          <span class="timing-name">${ev.label} <span class="pill" style="margin-left:4px;">${ev.tag}</span></span>
+          <span class="timing-val">${nice}${ev.date === todayKey ? " (Today)" : ""}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderSunWindows() {
+      const loc = getLoc();
+      const { year, month, day } = getLocalYMD(loc.tz);
+      const dayIdx = getLocalDayIndex(loc.tz);
+      const { sunrise, sunset } = calcSunTimes(year, month, day, loc.lat, loc.lon, loc.offset);
+      const dayLen = sunset - sunrise;
+      const part = dayLen / 8;
+
+      const rahuIdx = RAHU_SLOT[dayIdx];
+      const rahuStart = sunrise + (rahuIdx - 1) * part;
+      const rahuEnd = rahuStart + part;
+
+      const noon = sunrise + dayLen / 2;
+      const muhurta = dayLen / 15;
+      const abhijitStart = noon - muhurta / 2;
+      const abhijitEnd = noon + muhurta / 2;
+
+      const sandhyaStart = sunset - 10;
+      const sandhyaEnd = sunset + 25;
+
+      document.getElementById("windows-tz-pill").textContent = loc.tzLabel;
+      document.getElementById("alerts-tz-pill").textContent = loc.tzLabel;
+      document.getElementById("sun-city-sr").textContent = loc.name;
+      document.getElementById("sun-city-ss").textContent = loc.name;
+      document.getElementById("sunrise-val").textContent = formatMinutes(sunrise);
+      document.getElementById("sunset-val").textContent = formatMinutes(sunset);
+      document.getElementById("abhijit-val").textContent = `${formatMinutes(abhijitStart)} – ${formatMinutes(abhijitEnd)}`;
+      document.getElementById("rahu-window").textContent = `${formatMinutes(rahuStart)} – ${formatMinutes(rahuEnd)}`;
+      document.getElementById("sandhya-val").textContent = `${formatMinutes(sandhyaStart)} – ${formatMinutes(sandhyaEnd)}`;
+    }
+
     function renderDietGuidance() {
-      const dayIdx = getMauritiusDayIndex();
+      const loc = getLoc();
+      const dayIdx = getLocalDayIndex(loc.tz);
       const isTuesday = dayIdx === 2;
-      const isVegDay = isTuesday || state.auspiciousOverride;
+      const special = getTodaySpecial(loc.tz);
+      const isAutoVeg = isTuesday || special.autoVegMode;
+      const isVegDay = isAutoVeg || state.auspiciousOverride;
 
       const toggleHome = document.getElementById("auspicious-toggle-home");
       const toggleVrat = document.getElementById("auspicious-toggle-vrat");
       toggleHome.checked = isVegDay;
       toggleVrat.checked = isVegDay;
-      toggleHome.disabled = isTuesday;
-      toggleVrat.disabled = isTuesday;
+      toggleHome.disabled = isAutoVeg;
+      toggleVrat.disabled = isAutoVeg;
 
       const modePill = document.getElementById("diet-mode-pill");
       const vratPill = document.getElementById("vrat-diet-pill");
@@ -1007,24 +1373,44 @@
       const avoidList = document.getElementById("diet-avoid-list");
 
       if (isVegDay) {
-        const label = isTuesday ? "Tuesday · Strictly Veg" : "Auspicious Day · Veg";
+        let label = "Auspicious Day · Veg";
+        let title = "Auspicious Day — Strictly Vegetarian";
+        if (special.labels.length > 0) {
+          label = special.isEkadashi ? "Ekadashi · Strictly Veg" : "Vrat / Festival · Veg";
+          title = `${special.labels[0]} — Strictly Vegetarian`;
+        } else if (isTuesday) {
+          label = "Tuesday · Strictly Veg";
+          title = "Mangalwar Fasting & Sattvik Day";
+        }
+
         modePill.textContent = label;
         modePill.className = "pill pill-ok";
         vratPill.textContent = label;
         vratPill.className = "pill pill-ok";
         summaryBox.className = "diet-banner veg-mode";
-        summaryTitle.textContent = isTuesday ? "Mangalwar Fasting & Sattvik Day" : "Auspicious Day — Strictly Vegetarian";
-        summaryText.textContent = "Strictly no eggs, chicken, fish, or meat today. Focus on fresh fruits, soaked almonds, milk/curd, moong dal, khichdi, paneer, tofu, chickpeas, or rajma.";
+        summaryTitle.textContent = title;
+        summaryText.textContent = special.isEkadashi
+          ? "Ekadashi Vrat today: strictly avoid rice, grains, legumes, eggs, chicken, fish, and meat. Choose fruits, milk, curd, nuts, sabudana, or sendha namak vrat foods."
+          : "Strictly no eggs, chicken, fish, or meat today. Focus on fresh fruits, soaked almonds, milk/curd, moong dal, khichdi, paneer, tofu, chickpeas, or rajma.";
 
-        allowList.innerHTML = `
-          <li><strong>Recommended today:</strong> Fresh fruits (papaya, orange, banana), soaked almonds, milk/curd, and plenty of water.</li>
-          <li><strong>Vegetarian protein options:</strong> Warm moong dal, khichdi, paneer, tofu, chickpeas (chana), or rajma.</li>
-          <li><strong>Meal balance:</strong> Pair vegetables and vitamin C-rich foods (lemon, tomato, bell pepper) with warm meals.</li>
-        `;
-        avoidList.innerHTML = `
-          <li><strong>Strictly avoid today:</strong> Eggs, chicken, fish, and all non-vegetarian foods.</li>
-          <li><strong>Mindful eating:</strong> Keep meals light, clean, and sattvik; skip heavy fried or excess spicy food.</li>
-        `;
+        allowList.innerHTML = special.isEkadashi
+          ? `
+            <li><strong>Permitted Ekadashi foods:</strong> Fresh fruits, milk, curd, soaked almonds/nuts, coconut water, sabudana, singhara/kuttu flour, and rock salt (sendha namak).</li>
+            <li><strong>Hydration:</strong> Drink plenty of clean water throughout the day.</li>
+          `
+          : `
+            <li><strong>Recommended today:</strong> Fresh fruits (papaya, orange, banana), soaked almonds, milk/curd, and plenty of water.</li>
+            <li><strong>Vegetarian protein options:</strong> Warm moong dal, khichdi, paneer, tofu, chickpeas (chana), or rajma.</li>
+            <li><strong>Meal balance:</strong> Pair vegetables and vitamin C-rich foods (lemon, tomato, bell pepper) with warm meals.</li>
+          `;
+        avoidList.innerHTML = special.isEkadashi
+          ? `
+            <li><strong>Strictly avoid on Ekadashi:</strong> Rice (chawal), wheat, oats, lentils (dal), beans, peas, onion, garlic, eggs, chicken, fish, and meat.</li>
+          `
+          : `
+            <li><strong>Strictly avoid today:</strong> Eggs, chicken, fish, and all non-vegetarian foods.</li>
+            <li><strong>Mindful eating:</strong> Keep meals light, clean, and sattvik; skip heavy fried or excess spicy food.</li>
+          `;
       } else {
         modePill.textContent = "Regular Day";
         modePill.className = "pill";
@@ -1047,7 +1433,8 @@
     }
 
     function handleAuspiciousToggle(checked) {
-      if (getMauritiusDayIndex() === 2) return;
+      const loc = getLoc();
+      if (getLocalDayIndex(loc.tz) === 2 || getTodaySpecial(loc.tz).autoVegMode) return;
       state.auspiciousOverride = checked;
       saveState();
       renderDietGuidance();
@@ -1057,11 +1444,23 @@
     document.getElementById("auspicious-toggle-home").addEventListener("change", e => handleAuspiciousToggle(e.target.checked));
     document.getElementById("auspicious-toggle-vrat").addEventListener("change", e => handleAuspiciousToggle(e.target.checked));
 
-    // Update live Mauritius date & day-based info
+    document.getElementById("location-select").addEventListener("change", e => {
+      state.location = e.target.value;
+      saveState();
+      updateClock();
+      renderPanchangDetails();
+      renderSunWindows();
+      renderDietGuidance();
+      renderUpcomingEvents();
+      const loc = getLoc();
+      showToast(`Switched to ${loc.name} (${loc.tzLabel})`);
+    });
+
     function updateClock() {
+      const loc = getLoc();
       const now = new Date();
       const dateStr = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Indian/Mauritius",
+        timeZone: loc.tz,
         weekday: "long",
         day: "numeric",
         month: "long",
@@ -1069,7 +1468,7 @@
       }).format(now);
 
       const timeStr = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Indian/Mauritius",
+        timeZone: loc.tz,
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
@@ -1077,30 +1476,28 @@
       }).format(now);
 
       document.getElementById("today-date").textContent = dateStr;
-      document.getElementById("today-mu-time").textContent = "Local time: " + timeStr;
+      document.getElementById("today-local-time").textContent = `${loc.name} time: ${timeStr} (${loc.tzLabel})`;
 
-      const info = DAY_INFO[getMauritiusDayIndex()];
+      const info = DAY_INFO[getLocalDayIndex(loc.tz)];
       document.getElementById("day-focus-pill").textContent = info.day;
       document.getElementById("day-deity").textContent = info.deity;
       document.getElementById("rahu-day-name").textContent = info.eng;
-      document.getElementById("rahu-window").textContent = info.rahu;
       document.getElementById("daily-sankalp").textContent = info.sankalp;
 
-      // Check local browser alerts
       const hhmm = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Indian/Mauritius",
+        timeZone: loc.tz,
         hour: "2-digit",
         minute: "2-digit",
         hour12: false
       }).format(now);
 
-      const todayKey = getTodayKey();
+      const todayKey = getTodayKey(loc.tz);
       state.alerts.forEach(a => {
-        const triggerKey = todayKey + "_" + a.id + "_" + a.time;
+        const triggerKey = todayKey + "_" + loc.tz + "_" + a.id + "_" + a.time;
         if (a.enabled && a.time === hhmm && !state.lastTriggered[triggerKey]) {
           state.lastTriggered[triggerKey] = true;
           saveState();
-          triggerAlert("NityaDharma Reminder", a.label + " (" + a.time + " UTC+4)");
+          triggerAlert("NityaDharma Reminder", `${a.label} (${a.time} ${loc.tzLabel})`);
         }
       });
     }
@@ -1112,7 +1509,6 @@
       }
     }
 
-    // Tabs
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
@@ -1124,7 +1520,6 @@
       });
     });
 
-    // Checklists
     function renderChecklist(key, containerId, progressId) {
       const items = CHECKLISTS[key];
       const container = document.getElementById(containerId);
@@ -1155,7 +1550,6 @@
       document.getElementById(progressId).textContent = `${done}/${items.length}`;
     }
 
-    // Chime using Web Audio API
     function playChime(isComplete) {
       if (!state.soundOn) return;
       try {
@@ -1173,7 +1567,6 @@
       } catch (e) {}
     }
 
-    // Jap Counter
     function renderJap() {
       document.getElementById("jap-count").textContent = state.japCount;
       document.getElementById("jap-malas").textContent = state.japMalas;
@@ -1232,7 +1625,6 @@
       showToast("Current mala count reset");
     });
 
-    // Alerts
     function renderAlerts() {
       const container = document.getElementById("alerts-list");
       container.innerHTML = "";
@@ -1292,14 +1684,18 @@
     });
 
     // Init
+    document.getElementById("location-select").value = state.location;
     renderChecklist("vidhi", "vidhi-list", "vidhi-progress");
     renderChecklist("vrat", "vrat-list", "vrat-progress");
     renderChecklist("pooja", "pooja-list", "pooja-progress");
+    renderPanchangDetails();
     renderDietGuidance();
+    renderUpcomingEvents();
     renderJap();
     renderAlerts();
     updateNotifStatus();
     updateClock();
+    renderSunWindows();
     setInterval(updateClock, 1000);
   </script>
 </body>
